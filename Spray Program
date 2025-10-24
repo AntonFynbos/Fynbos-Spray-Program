@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fynbos Gardens Farm Pty Ltd</title>
+  <style>
+    :root{
+      --bg:#0b0f14; --card:#121821; --muted:#a8b3c7; --text:#e7edf6;
+      --accent:#2dd4bf; --accent2:#60a5fa; --border:#22304a;
+      --hover:#1a2331; --shadow:0 10px 30px rgba(0,0,0,.25); --radius:18px;
+    }
+    * { box-sizing: border-box }
+    body{
+      margin:0; font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      background:var(--bg); color:var(--text); display:grid; grid-template-rows:auto 1fr auto; min-height:100vh;
+    }
+    header{ padding:28px 20px 12px; text-align:center }
+    h1{ margin:0; font-weight:800; letter-spacing:.2px; font-size:clamp(22px,2.4vw + 10px,36px) }
+    .sub{ margin-top:8px; color:var(--muted); font-size:14px }
+    .wrap{
+      padding:26px; display:grid; gap:20px;
+      grid-template-columns: repeat(2, minmax(260px, 1fr));
+      align-items:start; max-width:1200px; margin:0 auto;
+    }
+    @media (max-width: 800px){ .wrap{ grid-template-columns:1fr } }
+    .panel{
+      background:rgba(255,255,255,.05); border:1px solid var(--border); border-radius:var(--radius);
+      padding:14px; box-shadow:var(--shadow);
+    }
+    .panel h2{
+      margin:4px 6px 12px; font-size:16px; font-weight:700; color:var(--muted);
+    }
+    .btn{
+      width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:14px 16px; margin:10px 0; border-radius:14px; border:1px solid var(--border);
+      background:rgba(255,255,255,.02); color:var(--text); cursor:pointer; transition:background .15s ease;
+    }
+    .btn:hover{ background:var(--hover) }
+    .left{ display:flex; align-items:center; gap:12px }
+    .badge{
+      display:inline-grid; place-items:center; min-width:28px; height:28px; border-radius:999px;
+      background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#041317; font-weight:800; font-size:13px;
+    }
+    .label{ font-weight:700; letter-spacing:.2px }
+    .open{ color:var(--muted); font-size:12px }
+    footer{ text-align:center; color:var(--muted); padding:14px 10px 28px; font-size:12px }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Fynbos Gardens Farm Pty Ltd</h1>
+    <div class="sub">Spray Mixes, Intervals and History</div>
+  </header>
+
+  <main class="wrap">
+    <!-- Column A -->
+    <section class="panel" aria-label="Spray Program A">
+      <h2>Program & Records</h2>
+
+      <button class="btn" data-key="program">
+        <div class="left"><span class="badge">1</span><span class="label">Current Spray Program (Season Plan)</span></div>
+        <span class="open">Open</span>
+      </button>
+
+      <button class="btn" data-key="labels">
+        <div class="left"><span class="badge">2</span><span class="label">Approved PPP List & Labels</span></div>
+        <span class="open">Open</span>
+      </button>
+
+      <button class="btn" data-key="mixes">
+        <div class="left"><span class="badge">3</span><span class="label">Tank Mix Recipes (Rates & Notes)</span></div>
+        <span class="open">Open</span>
+      </button>
+
+      <button class="btn" data-key="applications">
+        <div class="left"><span class="badge">4</span><span class="label">Application Records (Scouting ↔ Spray)</span></div>
+        <span class="open">Open</span>
+      </button>
+    </section>
+
+    <!-- Column B -->
+    <section class="panel" aria-label="Intervals & Compliance">
+      <h2>Intervals & Compliance</h2>
+
+      <button class="btn" data-key="phi_rei">
+        <div class="left"><span class="badge">5</span><span class="label">PHI & REI Matrix</span></div>
+        <span class="open">Open</span>
+      </button>
+
+      <button class="btn" data-key="calibration">
+        <div class="left"><span class="badge">6</span><span class="label">Calibration & Maintenance</span></div>
+        <span class="open">Open</span>
+      </button>
+
+      <button class="btn" data-key="water">
+        <div class="left"><span class="badge">7</span><span class="label">Water Quality Tests (Source & Tank)</span></div>
+        <span class="open">Open</span>
+      </button>
+
+      <button class="btn" data-key="mrl">
+        <div class="left"><span class="badge">8</span><span class="label">MRL Compliance & Lab Results</span></div>
+        <span class="open">Open</span>
+      </button>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Fynbos Gardens Farm • Spray Program</footer>
+
+  <script>
+    // ⬇️ Paste your document links in these quotes. Keep them as https:// links (e.g., SharePoint/OneDrive hardened links).
+    const docLinks = {
+      program:      "", // Current spray program / season plan
+      labels:       "", // Approved Plant Protection Products (labels, registrations)
+      mixes:        "", // Tank mix recipes & rates (incl. adjuvants)
+      applications: "", // Application records (date, block, dose, operator, weather)
+      phi_rei:      "", // Pre-Harvest Intervals & Re-Entry Intervals matrix
+      calibration:  "", // Calibration & maintenance certificates/logs
+      water:        "", // Water quality tests (source/tank; micro/chem)
+      mrl:          ""  // MRL compliance docs & lab residue results
+    };
+
+    // Button wiring
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        const url = docLinks[key];
+        if (url && typeof url === "string" && url.trim() !== "") {
+          window.open(url, "_blank", "noopener");
+        } else {
+          alert("No document linked yet.");
+        }
+      });
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
